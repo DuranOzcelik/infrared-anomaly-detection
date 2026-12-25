@@ -128,8 +128,8 @@ The per-pixel reconstruction error map `(H, W)` is:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/DuranOzcelik/-Anomaly-Detection-and-Behavior-Analysis-via-Deep-Learning-on-Infrared-Videos-.git
-cd "-Anomaly-Detection-and-Behavior-Analysis-via-Deep-Learning-on-Infrared-Videos-"
+git clone https://github.com/DuranOzcelik/infrared-anomaly-detection.git
+cd infrared-anomaly-detection
 ```
 
 ### 2. Backend
@@ -262,11 +262,15 @@ ThesisApp/
 
 ## Notebooks & Training
 
-Jupyter notebooks for model training and evaluation are available in the `notebooks/` directory:
+Jupyter notebooks for model training and evaluation are available in the `colab-notebooks/Colab Notebooks/` directory:
 
-- **training_crae.ipynb** — Train the Convolutional Recurrent Autoencoder on normal-only footage
-- **training_3dcnn.ipynb** — Train the 3D-CNN behavior classifier on the labeled LTD dataset
-- **evaluation.ipynb** — Evaluate both models and generate classification metrics
+- **DatasetEditingCRAE.ipynb** — Prepare and clean the dataset for the autoencoder
+- **DatasetEditingCNN.ipynb** — Prepare and clean the dataset for the 3D-CNN
+- **AnomalyDetectionCRAE.ipynb** — Train and evaluate the Convolutional Recurrent Autoencoder
+- **AnomalyClasiffication3D-CNN.ipynb** — Train and evaluate the 3D-CNN behavior classifier
+- **Pipeline_CRAE-CNN-GRAD_CAM.ipynb** — Run and evaluate the full pipeline
+- **XAI_GradCAM.ipynb** — Generate Grad-CAM++ visualizations for the 3D-CNN
+- **Untitled0.ipynb** — Label, select and export sample videos
 
 These notebooks are designed to run in **Google Colab** with GPU acceleration. Open them in Colab, mount your Google Drive, and follow the embedded instructions.
 
@@ -278,13 +282,6 @@ The **LTD (Long-Term Dataset)** is a publicly available infrared surveillance vi
 2. Follow the instructions to download the dataset
 3. Place the dataset in a folder on Google Drive under `Shared drives / Data / LTD/` (or update the path in the notebooks to match your Drive structure)
 4. Update the dataset path in each notebook's configuration cell before running
-
-Alternatively, run the provided `notebooks/download_dataset.py` script to automatically fetch the dataset from Drive:
-
-```bash
-cd notebooks
-python download_dataset.py
-```
 
 ---
 
